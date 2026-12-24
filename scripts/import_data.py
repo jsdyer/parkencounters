@@ -80,7 +80,20 @@ def generate(parts):
     ensure(len(data) > 1 and all(len(r) == len(data[0]) for r in data))
     dest = io.StringIO()
     csv.writer(dest, lineterminator="\n").writerows(data)
+    # Publisher row order differs from our display order. Count each file
+    # independently, including the column heading as row one.
+    indices = [
+        {row[0].strip(): i for i, row in enumerate(rows(part)[1:], start=2)}
+        for part in parts
+    ]
+    labels = list(dict.fromkeys(row[0] for row in data[1:]))
+    game = CONFIG["game"]
+    ensure(all(type(game[k]) is int and game[k] > 0 for k in ("rounds", "topRanks")))
+    ensure(game["topRanks"] >= 2)
     series = {
+        "game": game,
+        "originals": [s["url"] for s in CONFIG["sources"]],
+        "sourceRows": {name: [idx[name] for idx in indices] for name in labels},
         "fields": data[0],
         "rows": data[1:],
         "checked": CONFIG["checked"],

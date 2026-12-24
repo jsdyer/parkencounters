@@ -1,7 +1,7 @@
 {
   "id": "parkencounters",
   "title": "Park Encounters",
-  "description": "Match two animals across Canada’s national parks. Flip between potential conflicts and staff hours to see who leads.",
+  "description": "Which animals took more staff time? Compare Parks Canada reports, spot a reversal or play a wildlife quiz.",
   "category": "places",
   "tags": [
     "Parks Canada",
@@ -11,7 +11,11 @@
     "animals",
     "conflict",
     "national parks",
-    "staff time"
+    "staff time",
+    "wildlife quiz",
+    "beaver",
+    "wolf",
+    "wildlife reports"
   ],
   "icon": "signpost-big",
   "url": "/parkencounters/",
