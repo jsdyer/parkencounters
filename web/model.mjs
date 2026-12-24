@@ -1,7 +1,13 @@
-// Keep transformations separate from the DOM so they can be tested directly.
-export function cleanLines(text) {
-  if (typeof text !== 'string') throw new TypeError('Expected text');
-  const lines = text.split(/\r\n|\r|\n/).map(line => line.trim()).filter(Boolean);
-  const unique = [...new Set(lines)];
-  return { text: unique.join('\n'), count: unique.length, removed: lines.length - unique.length };
+export function rank(entries) {
+  let place = 0;
+  return entries
+    .filter((r) => r[1] != null)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([n, v], i, all) => {
+      if (!i || v !== all[i - 1][1]) place = i + 1;
+      return [n, v, place];
+    });
+}
+export function leader(a, b) {
+  return a == null || b == null ? null : a === b ? "tie" : a > b ? "a" : "b";
 }

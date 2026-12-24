@@ -4,37 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
+  <title>Which animals keep Parks Canada staff busiest? · CoolCode</title>
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+{{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<a class="skip" href="#main">Skip to content</a>
+<header><a href="https://coolcode.ca/"><img src="./icon.svg" alt=""> CoolCode.ca</a><a href="#sources" id="source-link">Sources ↓</a><a href="{{SOURCE_URL}}">Code &amp; guide ↗</a></header>
+<main id="main">
+<div class="lead"><div><p class="eyebrow">Parks Canada · 2010–2024</p>
+<h1>{{TITLE}}</h1><p class="intro">{{DESCRIPTION}}</p>{{COMMITMENTS}}</div>
+<img src="./icon.svg" alt=""></div>
+<noscript>Enable JavaScript for the interactive version or open the data below.</noscript>
+<p role="status" id="status">Opening the archive…</p>
+<div id="workspace" class="stack" hidden><section class="panel field stack">
+<div class="spread"><div class="flex"><button data-mode="reports">Reports</button><button data-mode="hours">Staff hours</button></div><button id="play" class="primary">Quiz me</button></div>
+<div class="pair" id="animals"></div>
+<div id="quiz" class="stack" hidden><h2 id="quiztitle"></h2><div class="flex" id="choices"></div></div>
+<p id="answer" role="status"></p>
+<div id="match" class="stack"><div id="bars"></div><h2 id="winner"></h2></div>
+<div class="spread"><label for="year" class="eyebrow" id="yearlabel"></label><button id="swap">Switch animals ⇄</button></div>
+<input type="range" id="year" aria-label="Year of report">
+<p class="small">Potential conflicts assigned to staff across Parks Canada sites. Most are minor. These counts cannot measure attacks, individual animals or risk per visitor.</p>
+</section>
+<div id="explore" class="split"><section class="panel stack"><h2 id="historytitle"></h2><p class="small">From zero to the highest value in this pair. Select a year to inspect it. A dash means the cell is empty.</p><div id="timeline"></div></section>
+<section class="panel stack"><h2 id="ranking"></h2><label>Filter species <input type="search" id="filter" placeholder="Try fox"></label><p class="small">Choose a row to replace the second animal. Equal values share rank. Empty cells stay out of the ranking.</p><div id="rank"></div><button id="more">Show more</button></section></div></div>
+<div class="tools">
+<button id="copy">Copy this view</button><span role="status" id="copied"></span>
+<select id="examples" aria-label="Load another example" hidden></select>
+<a class="btn" href="./series.csv" download="parkencounters-2026-12-24.csv">All data ↓ CSV</a>
+<a href="/saraatlas/">Try SARA Atlas →</a></div>
+<details id="sources" open><summary>Where the numbers come from</summary>
+<p>Parks Canada lists potential wildlife conflicts assigned to staff and hours by species from 2010 to 2024. Checked 2026-12-24.</p><p>The two CSVs use the same species labels. Hours are total staff time for each label in that year. A published zero remains zero, even for rounded hours. Blank cells have no reported figure. Only compare the recorded workload. Staffing, reporting and visitation can change. Adapted under the Open Government Licence – Canada.</p><p><a href="https://open.canada.ca/data/en/dataset/743a0b4a-9e33-4b12-981a-9f9fd3dd1680">Parks Canada documentation</a> · <a href="https://open.canada.ca/data/dataset/743a0b4a-9e33-4b12-981a-9f9fd3dd1680/resource/6b12979e-29b0-42fc-babd-d26935b4f0e8/download/pca-number-of-incidents-by-species-2010-2024.csv">Reports CSV</a> · <a href="https://open.canada.ca/data/dataset/743a0b4a-9e33-4b12-981a-9f9fd3dd1680/resource/ad0d911c-7831-4c9b-b862-93236e88ce37/download/pca-hours-of-staff-time-by-species-2010-2024.csv">Hours CSV</a></p>
+</details>
+<!-- common-use-links -->
+</main>
+<footer><span>By Jeffrey Dyer</span><span>Choices stay in this tab. Shared links include the selected view.</span>{{ISSUE_LINK}}</footer>
+</body></html>
